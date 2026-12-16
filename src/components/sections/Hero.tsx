@@ -98,7 +98,7 @@ export function Hero() {
     // ---- 2→4. Chuỗi theo cuộn (ghim section)
     const tl = gsap.timeline({
       defaults: { ease: "power2.inOut" },
-      scrollTrigger: { trigger: r, start: "top top", end: () => "+=" + window.innerHeight * 3, pin: true, scrub: 0.8, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: r, start: "top top", end: () => "+=" + window.innerHeight * 3, pin: true, scrub: 0.8, invalidateOnRefresh: true, refreshPriority: 1 },
     });
     tl.to({}, { duration: 0.25 }, 0) // nhịp đầu: để chữ bay xong
       // 2 — CTA xuất hiện
@@ -116,6 +116,10 @@ export function Hero() {
       .fromTo(".hero-chips", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.3)
       .to({}, { duration: 0.35 }, 3.7); // giữ ảnh tràn màn hình một nhịp trước khi hết ghim
 
+    // Hero chỉ dựng được sau lần render thứ hai (cần portal) -> ghim của nó được tạo SAU các section bên dưới.
+    // Không sắp xếp lại thì mọi mốc cuộn phía dưới bị tính thiếu phần đệm ghim (~3 màn hình) -> hiệu ứng chạy sai chỗ.
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
     // ---- Intro khi vừa vào trang (theo thời gian)

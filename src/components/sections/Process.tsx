@@ -6,10 +6,10 @@ import { Photo } from "../Photo";
 import { SectionHead } from "../SectionHead";
 
 const steps = [
-  { n: "01", t: "Chọn concept", d: "Xem thư viện concept, chọn phong cách bạn thích — hoặc nhắn Nhện để được tư vấn concept hợp với bạn.", p: "/img/chon-concept.jpg" },
-  { n: "02", t: "Đặt lịch", d: "Chọn ngày giờ và số người qua form trên web, hoặc nhắn Zalo / Messenger để giữ lịch.", p: "/img/dat-lich.jpg" },
-  { n: "03", t: "Makeup & chụp", d: "Trang điểm, làm tóc, phụ kiện đã có sẵn trong gói — bạn chỉ cần thả lỏng và tỏa sáng.", p: "/img/makeup-chup.jpg" },
-  { n: "04", t: "Nhận ảnh", d: "Nhận ảnh chỉnh sửa cùng toàn bộ file gốc để lưu giữ trọn vẹn khoảnh khắc.", p: "/img/nhan-anh.jpg" },
+  { n: "01", t: "Chọn concept", d: "Xem thư viện concept, chọn phong cách bạn thích — hoặc nhắn Nhện để được tư vấn concept hợp với bạn.", p: "/img/chon-concept.webp" },
+  { n: "02", t: "Đặt lịch", d: "Chọn ngày giờ và số người qua form trên web, hoặc nhắn Zalo / Messenger để giữ lịch.", p: "/img/dat-lich.webp" },
+  { n: "03", t: "Makeup & chụp", d: "Trang điểm, làm tóc, phụ kiện đã có sẵn trong gói — bạn chỉ cần thả lỏng và tỏa sáng.", p: "/img/makeup-chup.webp" },
+  { n: "04", t: "Nhận ảnh", d: "Nhận ảnh chỉnh sửa cùng toàn bộ file gốc để lưu giữ trọn vẹn khoảnh khắc.", p: "/img/nhan-anh.webp" },
 ];
 
 export function Process() {
@@ -39,7 +39,7 @@ export function Process() {
       });
       stepsEl.forEach((s, k) => s.classList.toggle("is-on", k === i));
       if (num && cap) {
-        gsap.fromTo(num, { yPercent: down ? 100 : -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "expo.out", onStart: () => { num.textContent = steps[i].n; cap.textContent = steps[i].t; } });
+        gsap.fromTo(num, { yPercent: down ? 100 : -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "expo.out", overwrite: true, onStart: () => { num.textContent = steps[i].n; cap.textContent = steps[i].t; } });
       }
       cur = i;
     };
@@ -47,9 +47,18 @@ export function Process() {
     stepsEl.forEach((s, i) => {
       gsap.fromTo(s, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 85%" } });
       gsap.fromTo(s.querySelector(".pr-n"), { scale: 0 }, { scale: 1, duration: 0.8, ease: "back.out(2)", scrollTrigger: { trigger: s, start: "top 85%" } });
-      ScrollTrigger.create({ trigger: s, start: "top 60%", end: "bottom 60%", onToggle: (self) => self.isActive && show(i) });
     });
-    show(0);
+    // Bước đang xem = bước có tâm gần đường 60% màn hình nhất, đo trực tiếp mỗi lần cuộn.
+    // (Trước đây mỗi bước có trigger riêng với onToggle: cuộn nhanh / nhảy bằng link / trang đổi chiều cao
+    // có thể bỏ sót lần bật -> ảnh bên phải kẹt ở bước khác với bước đang sáng.)
+    const pick = () => {
+      const line = innerHeight * 0.6;
+      let best = 0, bd = Infinity;
+      stepsEl.forEach((s, k) => { const r = s.getBoundingClientRect(); const d = line < r.top ? r.top - line : line > r.bottom ? line - r.bottom : 0; if (d < bd) { bd = d; best = k; } });
+      show(best);
+    };
+    ScrollTrigger.create({ trigger: ".pr-list", start: "top bottom", end: "bottom top", onUpdate: pick, onRefresh: pick, onToggle: pick });
+    pick();
   }, { scope: root });
 
   return (

@@ -168,7 +168,7 @@ export function Booking() {
         </div>
         {/* Liên hệ nhanh */}
         <div className="group relative min-h-[26rem] overflow-hidden rounded-[2rem] text-blush">
-          <Photo i={0} src="/img/avatar.jpg" label="Nhện Studio" className="absolute inset-0 h-full w-full transition-transform duration-[1.6s] ease-out group-hover:scale-105" />
+          <Photo i={0} src="/img/avatar.webp" label="Nhện Studio" className="absolute inset-0 h-full w-full transition-transform duration-[1.6s] ease-out group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-plum via-plum/70 to-plum/10" />
           <div className="relative flex h-full flex-col justify-end p-7 md:p-9">
             <p className="text-[11px] font-semibold uppercase tracking-[.3em] text-rose">Cần tư vấn nhanh?</p>

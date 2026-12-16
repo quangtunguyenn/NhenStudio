@@ -68,7 +68,7 @@ export function Nav() {
         <a id="nav-brand" href="#top" onClick={() => setOpen(false)} aria-label="Nhện Studio — về đầu trang" className="invisible inline-flex items-center gap-1.5 px-1 text-plum opacity-0 md:gap-2 md:px-4">
           {/* Brand phải là con đầu tiên: Hero đo nó để bay chữ lớn vào đúng chỗ. Logo đứng trước nhờ order. */}
           <Brand className="text-[1.75rem] md:text-[2rem]" />
-          <span aria-hidden className="-order-1 block h-6 w-8 shrink-0 bg-current md:h-8 md:w-[2.9rem] [mask:url(/img/fav-photoroom-black.png)_center/contain_no-repeat]" />
+          <span aria-hidden className="-order-1 block h-6 w-8 shrink-0 bg-current md:h-8 md:w-[2.9rem] [mask:url(/img/icons/logo.png)_center/contain_no-repeat]" />
         </a>
 
         <div className="flex items-center justify-end gap-7 xl:gap-9">
@@ -87,7 +87,7 @@ export function Nav() {
         className={`absolute inset-y-0 left-0 flex w-[86%] max-w-[22rem] flex-col overflow-y-auto rounded-r-[2rem] bg-blush shadow-[30px_0_80px_-20px_rgba(42,22,32,.45)] transition-transform duration-[700ms] ${ease} ${open ? "translate-x-0" : "-translate-x-[105%]"}`}>
         <div className="flex items-center justify-between px-6 pb-4 pt-6">
           <a href="#top" onClick={(e) => go(e, "#top")} className="inline-flex items-center gap-1.5 text-plum">
-            <span aria-hidden className="block h-6 w-8 bg-current [mask:url(/img/fav-photoroom-black.png)_center/contain_no-repeat]" />
+            <span aria-hidden className="block h-6 w-8 bg-current [mask:url(/img/icons/logo.png)_center/contain_no-repeat]" />
             <Brand className="text-[1.6rem]" />
           </a>
           <button ref={closeBtn} onClick={() => setOpen(false)} aria-label="Đóng menu"

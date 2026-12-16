@@ -9,22 +9,22 @@ export const site = {
   mapsEmbed: "https://www.google.com/maps?q=Nh%E1%BB%87n+Studio+Qu%E1%BA%BF+V%C3%B5+B%E1%BA%AFc+Ninh&output=embed",
   offer: "899K",
   address: "Quế Võ, Bắc Ninh",
-  cover: "/img/cover-hero.jpg", // cover-photo.jpg đã cắt viền trắng hai bên
+  cover: "/img/cover-hero.webp", // cover-photo.jpg đã cắt viền trắng hai bên
   fbReviews: "https://www.facebook.com/nhenbeauty.bn/reviews",
   /** ID video TikTok (số trong link .../video/<id>). Để trống: hiển thị reel ảnh hậu trường. */
   tiktokVideos: [] as string[],
 };
 
-/** Ảnh: số = /public/img/{số}.jpg (từ /public/photos); chuỗi = đường dẫn đầy đủ. */
+/** Ảnh: số = /public/img/{số}.webp (từ /public/photos); chuỗi = đường dẫn đầy đủ. */
 export type Pic = number | string;
-export const img = (p: Pic) => (typeof p === "string" ? p : `/img/${p}.jpg`);
+export const img = (p: Pic) => (typeof p === "string" ? p : `/img/${p}.webp`);
 /** Ảnh ngang 3:2 — hiển thị contain trong khung dọc để không cắt mặt. */
 export const widePhotos = new Set<Pic>([13, 75, 79, 80, 99]);
 /**
- * Bộ ảnh concept đã tối ưu ở /public/img/c/{bộ}/{1..n}.jpg (từ /public/img/{nhóm}/{số bộ}/).
+ * Bộ ảnh concept đã tối ưu ở /public/img/c/{bộ}/{1..n}.webp (từ /public/img/{nhóm}/{số bộ}/).
  * order: thứ tự hiển thị, ảnh đầu là ảnh bìa.
  */
-const set = (key: string, order: number[]) => order.map((i) => `/img/c/${key}/${i}.jpg`);
+const set = (key: string, order: number[]) => order.map((i) => `/img/c/${key}/${i}.webp`);
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 

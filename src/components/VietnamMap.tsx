@@ -69,7 +69,7 @@ export function VietnamMap() {
       <a href={site.maps} target="_blank" rel="noreferrer"
         className="vm-card group absolute flex max-w-[60%] origin-left max-md:scale-[.82] items-center gap-3 rounded-2xl bg-blush p-2 pr-4 text-plum shadow-[0_20px_40px_-15px_rgba(0,0,0,.6)] transition hover:-translate-y-0.5"
         style={{ left: `calc(${(px / W) * 100}% + 22px)`, top: `calc(${(py / H) * 100}% - 34px)` }}>
-        <Photo i={0} src="/img/avatar.jpg" className="h-11 w-11 shrink-0 rounded-xl" />
+        <Photo i={0} src="/img/avatar.webp" className="h-11 w-11 shrink-0 rounded-xl" />
         <span className="leading-tight">
           <span className="block font-serif text-lg font-normal italic">Nhện Studio</span>
           <span className="flex items-center gap-1 text-[11px] font-semibold text-plum/70 group-hover:text-rose-deep">{site.address} ·<IconPin className="h-3.5 w-3.5 shrink-0 text-rose-deep" /> Chỉ đường</span>

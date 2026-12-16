@@ -11,7 +11,7 @@ import { IconArrow } from "../Icons";
 const PRICE = 1199000;
 const items = [
   { t: "Makeup chuyên nghiệp", d: "Trang điểm theo tông và phong cách của concept bạn chọn.", i: "m8.53 11.112l5.806 5.807a.5.5 0 0 1 0 .708l-5.088 5.089a1 1 0 0 1-1.417 0l-5.098-5.1a1 1 0 0 1 0-1.416l5.088-5.088a.5.5 0 0 1 .708 0M13.594 7.495l4.357 4.357a.5.5 0 0 1 0 .708l-3.987 3.987l-5.065-5.065l3.987-3.987a.5.5 0 0 1 .708 0M21.26 7.803l-3.68 3.68l-3.617-3.618l6.724-6.724a.512.512 0 0 1 .874.361v5.58c-.002.27-.11.53-.3.72" },
-  { t: "Làm tóc theo concept", d: "Tạo kiểu tóc hợp trang phục và bối cảnh từng set chụp.", i: "", img: "/img/woman-hair.png" },
+  { t: "Làm tóc theo concept", d: "Tạo kiểu tóc hợp trang phục và bối cảnh từng set chụp.", i: "", img: "/img/icons/woman-hair.png" },
   { t: "Phụ kiện & đạo cụ", d: "Phụ kiện, đạo cụ và bối cảnh đã chuẩn bị sẵn theo concept.", i: "M10.5 10.5h3v3h-3zM10.5 11L4 7v10l6.5-4M13.5 11L20 7v10l-6.5-4M11 13.5L9 20M13 13.5l2 6.5" },
   { t: "Toàn bộ file gốc", d: "Nhận đầy đủ file gốc sau buổi chụp để lưu giữ trọn vẹn.", i: "M7 3h14v14M3 7h14v14H3zM3 17l4-4 3 3 2-2 5 5M12.5 11h.01" },
 ];
@@ -90,7 +90,7 @@ export function Pricing() {
 
             {/* Ảnh minh hoạ */}
             <div className="pointer-events-none relative mt-12 hidden h-44 sm:block">
-              <div className="pr2-photo absolute bottom-0 left-2 w-32 overflow-hidden rounded-2xl border-4 border-blush/90 shadow-2xl"><Photo i={0} src={img("/img/c/ao-dai-2/5.jpg")} className="aspect-[3/4] w-full" /></div>
+              <div className="pr2-photo absolute bottom-0 left-2 w-32 overflow-hidden rounded-2xl border-4 border-blush/90 shadow-2xl"><Photo i={0} src={img("/img/c/ao-dai-2/5.webp")} className="aspect-[3/4] w-full" /></div>
               <div className="pr2-photo absolute bottom-3 left-32 w-32 overflow-hidden rounded-2xl border-4 border-blush/90 shadow-2xl"><Photo i={1} src={img(6)} className="aspect-[3/4] w-full" /></div>
             </div>
           </div>
@@ -122,7 +122,7 @@ export function Pricing() {
 
             {/* Ưu đãi Noel đang chạy */}
             <a href="#offer" className="pr2-promo group mt-auto flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#8e1b3a] to-plum p-4 pr-5 text-blush transition-transform hover:-translate-y-0.5 md:mt-8">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10"><span aria-hidden className="block h-7 w-7 bg-white [mask:url(/img/christmas-tree.png)_center/contain_no-repeat]" /></span>
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10"><span aria-hidden className="block h-7 w-7 bg-white [mask:url(/img/icons/christmas-tree.png)_center/contain_no-repeat]" /></span>
               <span className="flex-1 leading-tight">
                 <span className="block text-[10px] font-bold uppercase tracking-[.25em] text-rose">Đang ưu đãi Noel</span>
                 <span className="mt-1 block text-sm">Concept Noel chỉ <span className="font-serif text-xl italic text-white">899K</span> / concept</span>
