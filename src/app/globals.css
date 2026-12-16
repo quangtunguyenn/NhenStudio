@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #fdf3f7;
+  --color-rose: #f2b5cb;
+  --color-rose-deep: #d9648f;
+  --color-plum: #6b2748;
+  --color-ink: #2a1620;
+  --color-mist: #f1eef0;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+}
+
+html { background: var(--color-blush); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { color: var(--color-ink); font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-rose); color: var(--color-plum); }
+
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");
+}
+.big-gradient-text {
+  background: linear-gradient(180deg, var(--color-plum) 0%, var(--color-rose-deep) 45%, rgba(242,181,203,0) 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(217,100,143,.28);} 70%,100% { box-shadow: 0 0 0 9px rgba(217,100,143,0);} }
+@keyframes blob { 0%,100% { transform: translate(0,0) scale(1);} 50% { transform: translate(40px,-30px) scale(1.15);} }
+@keyframes pulse-ring-zalo { 0% { box-shadow: 0 0 0 0 rgba(0,104,255,.28);} 70%,100% { box-shadow: 0 0 0 9px rgba(0,104,255,0);} }
+.pulse { animation: pulse-ring 3.2s ease-out infinite; }
+.pulse-zalo { animation: pulse-ring-zalo 3.2s ease-out infinite; }
+
+/* Tiêu đề lớn dùng serif mảnh; chữ thường/nhãn/nút giữ sans. Đặt trong base để class tiện ích vẫn ghi đè được. */
+@layer base {
+  h1, h2 { font-family: var(--font-serif); font-weight: 300; letter-spacing: -.015em; }
+}
+.font-serif { letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+
+@keyframes vwfade { from { opacity: 0; } }
+@keyframes scrollhint { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@keyframes shine { 0% { left: -50%; } 55%, 100% { left: 130%; } }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@keyframes snow { from { top: -5%; translate: 0 0; } to { top: 105%; translate: var(--dx) 0; } }
+.flake { top: -5%; animation: snow var(--dur) linear var(--delay) infinite; will-change: top, translate; }
+@keyframes sway { from { transform: translateX(calc(var(--sw) * -1)); } to { transform: translateX(var(--sw)); } }
+.flake-in { background: radial-gradient(circle, #fff 0 35%, rgba(255,255,255,.55) 60%, rgba(255,255,255,0) 72%); animation: sway var(--swd) ease-in-out infinite alternate; }
+@keyframes vmarq { to { transform: translateY(calc(-50% - 6px)); } }
+.vmarq { animation: vmarq var(--d) linear infinite var(--dir, normal); }
+.vmarq:hover { animation-play-state: paused; }
