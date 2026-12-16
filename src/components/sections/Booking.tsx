@@ -131,7 +131,6 @@ export function Booking() {
             <form onSubmit={submit} noValidate className="grid gap-5">
               <div>
                 <h3 className="font-serif text-2xl font-light text-plum md:text-3xl">Thông tin <span className="italic text-rose-deep">đặt lịch</span></h3>
-                <p className="mt-1 text-sm text-ink/55">Điền nhanh trong 30 giây, không cần thanh toán trước.</p>
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
@@ -157,7 +156,19 @@ export function Booking() {
                 </Label>
               </div>
 
-              <Label text="Ghi chú" hint="không bắt buộc"><textarea name="note" rows={3} placeholder="Ý tưởng, trang phục, mong muốn riêng…" className={`${field} resize-none`} /></Label>
+              <Label text="Ghi chú"><textarea name="note" rows={3} placeholder="Ý tưởng, trang phục, mong muốn riêng…" className={`${field} resize-none`} /></Label>
+
+              {/* Điều khoản: chỉ mang tính tượng trưng — ô tick chỉ đổi hiển thị, không bắt buộc, không gửi lên server; link không dẫn đi đâu */}
+              <div className="space-y-3">
+                <label className="group/tick flex cursor-pointer items-center gap-3 text-sm text-ink/75">
+                  <input type="checkbox" className="peer sr-only" />
+                  <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-plum/40 bg-white text-white transition peer-checked:border-plum peer-checked:bg-plum peer-focus-visible:ring-4 peer-focus-visible:ring-rose/35 group-hover/tick:border-rose-deep [&>svg]:scale-0 [&>svg]:transition-transform peer-checked:[&>svg]:scale-100">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                  </span>
+                  Tôi đã đọc và đồng ý với điều khoản và chính sách riêng tư
+                </label>
+                <a href="#" onClick={(e) => e.preventDefault()} className="ml-9 inline-block border-b border-plum/40 pb-0.5 text-sm text-plum/80 transition hover:border-rose-deep hover:text-rose-deep">Điều khoản và chính sách riêng tư</a>
+              </div>
 
               {error && <p role="alert" className="rounded-xl bg-rose/20 px-4 py-3 text-sm text-rose-deep">{error}</p>}
               <button disabled={state === "loading"} className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-plum px-6 py-4 text-xs font-bold uppercase tracking-wider text-white shadow-[0_16px_34px_-12px_rgba(107,39,72,.7)] transition hover:bg-rose-deep disabled:opacity-60">
