@@ -110,7 +110,7 @@ export function Concepts() {
     const main = active.startsWith("tag:") ? "mua" : active;
     const el = chipRefs.current[main];
     if (el && pill.current) {
-      gsap.to(pill.current, { x: el.offsetLeft, width: el.offsetWidth, duration: firstPill.current ? 0 : 0.6, ease: "power3.out", overwrite: true });
+      gsap.to(pill.current, { x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight, duration: firstPill.current ? 0 : 0.6, ease: "power3.out", overwrite: true });
       firstPill.current = false;
     }
     const st = flipState.current;
@@ -161,7 +161,7 @@ export function Concepts() {
   }, []);
 
   useEffect(() => {
-    const fit = () => { const el = chipRefs.current[activeMain]; if (el && pill.current) gsap.set(pill.current, { x: el.offsetLeft, width: el.offsetWidth }); };
+    const fit = () => { const el = chipRefs.current[activeMain]; if (el && pill.current) gsap.set(pill.current, { x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight }); };
     window.addEventListener("resize", fit);
     document.fonts?.ready.then(fit);
     return () => window.removeEventListener("resize", fit);
@@ -201,14 +201,15 @@ export function Concepts() {
 
       {/* Bộ lọc — kéo lên đè vào chân chữ CONCEPT */}
       <div ref={filterBar} className="cc-fade relative z-10 mx-auto mt-0 md:-mt-[clamp(1.4rem,4.2vw,3.8rem)] max-w-6xl">
-        <div className="no-scrollbar mx-auto flex w-fit max-w-full overflow-x-auto rounded-full border border-white/80 bg-white/70 p-1.5 shadow-[0_10px_30px_-12px_rgba(217,100,143,.35)] backdrop-blur">
-          <div className="relative flex gap-1">
-            <span ref={pill} className="absolute inset-y-0 left-0 w-0 rounded-full bg-plum shadow-md" />
+        {/* Mobile: chip xuống dòng, hiện đủ mọi bộ lọc (không phải vuốt ngang); desktop: một hàng */}
+        <div className="mx-auto flex w-full max-w-full rounded-[1.6rem] border no-scrollbar md:w-fit md:overflow-x-auto md:rounded-full border-white/80 bg-white/70 p-1.5 shadow-[0_10px_30px_-12px_rgba(217,100,143,.35)] backdrop-blur">
+          <div className="relative flex w-full flex-wrap justify-center gap-1 md:w-auto md:flex-nowrap">
+            <span ref={pill} className="absolute left-0 top-0 h-0 w-0 rounded-full bg-plum shadow-md" />
             {chips.map((c) => {
               const on = activeMain === c.id;
               return (
                 <button key={c.id} ref={(el) => { chipRefs.current[c.id] = el; }} onClick={() => choose(c.id)} aria-pressed={on}
-                  className={`relative z-10 shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] font-semibold transition-colors duration-300 ${on ? "text-white" : "text-plum hover:text-rose-deep"}`}>
+                  className={`relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-[12.5px] font-semibold md:px-4 md:py-2.5 md:text-[13px] transition-colors duration-300 ${on ? "text-white" : "text-plum hover:text-rose-deep"}`}>
                   {c.title}
                 </button>
               );
@@ -217,7 +218,7 @@ export function Concepts() {
         </div>
         <div className={`grid transition-all duration-500 ${activeMain === "mua" ? "mt-3 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
           <div className="overflow-hidden">
-            <div className="no-scrollbar mx-auto flex w-fit max-w-full gap-2 overflow-x-auto px-1 py-1">
+            <div className="mx-auto flex w-full flex-wrap justify-center gap-2 px-1 py-1 no-scrollbar md:w-fit md:flex-nowrap md:overflow-x-auto">
               {[{ k: "mua", t: "Tất cả mùa" }, ...seasonTags.map((t) => ({ k: "tag:" + t, t }))].map(({ k, t }) => (
                 <button key={k} onClick={() => choose(k)} tabIndex={activeMain === "mua" ? 0 : -1}
                   className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${active === k ? "border-rose-deep bg-rose-deep text-white" : "border-plum/25 text-plum hover:border-rose-deep"}`}>

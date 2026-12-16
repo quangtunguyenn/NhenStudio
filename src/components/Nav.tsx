@@ -4,7 +4,7 @@ import { gsap } from "@/lib/gsap";
 import { Magnetic } from "./Magnetic";
 import { Brand } from "./Brand";
 import { site } from "@/data/site";
-import { IconFacebook, IconMessenger, IconPhone, IconTikTok, IconZaloMono } from "./Icons";
+import { IconFacebook, IconMessenger, IconPhone, IconTikTok, IconZaloMono, IconZaloSquare } from "./Icons";
 
 const left = [["Về chúng tôi", "#about"], ["Concept", "#concept"], ["Ưu đãi", "#offer"]];
 const right = [["Bảng giá", "#pricing"], ["Feedback", "#reviews"], ["Liên hệ", "#booking"]];
@@ -113,7 +113,7 @@ export function Nav() {
           <a href={`tel:${site.phone}`} className="mt-3 flex items-center justify-center gap-2.5 rounded-2xl border border-plum/20 py-3 font-serif text-lg italic text-plum transition-colors hover:border-rose-deep hover:text-rose-deep"><IconPhone className="h-4 w-4 text-rose-deep" /> {site.phone}</a>
           <div className="mt-5 flex justify-center gap-2.5 text-plum">
             {([["Facebook", site.facebook, IconFacebook], ["TikTok", site.tiktok, IconTikTok], ["Zalo", site.zalo, IconZaloMono], ["Messenger", site.messenger, IconMessenger]] as const).map(([l, h, I]) => (
-              <a key={l} href={h} target="_blank" rel="noreferrer" aria-label={l} className="flex h-10 w-10 items-center justify-center rounded-full border border-plum/15 transition hover:-translate-y-0.5 hover:border-rose-deep hover:text-rose-deep"><I className={l === "Zalo" ? "h-[22px] w-[22px]" : "h-[18px] w-[18px]"} /></a>
+              <a key={l} href={h} target="_blank" rel="noreferrer" aria-label={l} className={l === "Zalo" ? "flex h-10 w-10 items-center justify-center text-plum transition hover:-translate-y-0.5 hover:text-rose-deep" : "flex h-10 w-10 items-center justify-center rounded-full border border-plum/15 transition hover:-translate-y-0.5 hover:border-rose-deep hover:text-rose-deep"}>{l === "Zalo" ? <IconZaloSquare className="h-10 w-10" /> : <I className="h-[18px] w-[18px]" />}</a>
             ))}
           </div>
         </div>

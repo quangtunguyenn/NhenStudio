@@ -43,10 +43,8 @@ export function Offer() {
     };
     const spread = [{ rotate: -14, x: () => -reach(), y: 10 }, { rotate: 0, x: 0, y: -14 }, { rotate: 13, x: () => reach(), y: 14 }];
     gsap.utils.toArray<HTMLElement>(".of-photo").forEach((p, i) => {
-      // Căn giữa bằng xPercent/yPercent của GSAP (không dùng class translate của Tailwind: nó dùng thuộc tính CSS "translate" riêng,
-      // GSAP ghi đè nên ảnh bị lệch nửa bề rộng sang phải)
-      // Mobile: neo ảnh sát mép trên khung (top-4), không căn giữa dọc -> ảnh không bị tụt xuống đáy thẻ và bị cắt.
-      gsap.set(p, { xPercent: -50, yPercent: window.matchMedia("(min-width: 768px)").matches ? -50 : 0 });
+      // Vị trí/căn giữa do khung bọc ngoài lo bằng CSS (flex, theo breakpoint) -> đổi cỡ màn hình không làm lệch ảnh;
+      // GSAP chỉ xoay/xòe phần tử bên trong.
       gsap.fromTo(p, { rotate: 0, x: 0, y: 40 }, { ...spread[i], ease: "none", scrollTrigger: { trigger: root.current, start: "top 85%", end: "center 45%", scrub: 1, invalidateOnRefresh: true } });
       gsap.to(p.firstElementChild, { y: i % 2 ? -10 : 10, duration: 2.6 + i * 0.5, repeat: -1, yoyo: true, ease: "sine.inOut" });
     });
@@ -120,15 +118,17 @@ export function Offer() {
           </div>
 
           {/* Chồng ảnh Noel */}
-          <div className="of-stack relative mx-auto -mt-4 h-[22rem] w-full max-w-sm sm:h-[25rem] md:mt-0 md:h-[32rem]">
+          <div className="of-stack relative mx-auto aspect-square w-full max-w-sm sm:aspect-auto sm:h-[25rem] md:h-[32rem]">
             {[111, 72, 62].map((n, i) => (
-              <div key={n} className="of-photo absolute left-1/2 top-4 w-[56%] sm:w-[58%] md:top-1/2" style={{ zIndex: i === 1 ? 3 : 2 - (i ? 1 : 0) }}>
+              <div key={n} className="pointer-events-none absolute inset-x-0 top-8 flex justify-center md:inset-y-0 md:top-0 md:items-center" style={{ zIndex: i === 1 ? 3 : 2 - (i ? 1 : 0) }}>
+                <div className="of-photo pointer-events-auto w-[56%] sm:w-[58%]">
                 <div className="rounded-[1.6rem] bg-white p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,.65)]">
                   <Photo i={i} src={img(n)} eager className="aspect-[3/4] w-full rounded-[1.2rem]" />
                 </div>
+                </div>
               </div>
             ))}
-            <span className="absolute left-0 bottom-6 z-10 md:-left-1 md:bottom-8 -rotate-6 rounded-2xl bg-blush px-4 py-2.5 font-serif text-lg font-normal italic text-plum shadow-lg"><span className="inline-flex items-center gap-2">Tặng file gốc <IconSparkle className="h-3.5 w-3.5 text-rose-deep" /></span></span>
+            <span className="absolute bottom-3 left-0 z-10 md:-left-1 md:bottom-8 -rotate-6 rounded-2xl bg-blush px-4 py-2.5 font-serif text-lg font-normal italic text-plum shadow-lg"><span className="inline-flex items-center gap-2">Tặng file gốc <IconSparkle className="h-3.5 w-3.5 text-rose-deep" /></span></span>
           </div>
         </div>
       </div>
